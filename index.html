@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Taller Las 12 Llaves de la Transformación · El viaje del alma, con Eli Llauger. Presencial en Santo Domingo y online por Zoom.">
+<meta property="og:title" content="Las 12 Llaves de la Transformación">
+<meta property="og:description" content="Taller Las 12 Llaves de la Transformación · El viaje del alma, con Eli Llauger. Presencial en Santo Domingo y online por Zoom.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elillauger.github.io/">
+<title>Las 12 Llaves de la Transformación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap">
+<style>
+/* Layout: a dial of twelve colored keys opens the page; the journey follows in four parts of three keys, then the workshop modalities, the guide and contact. */
+:root {
+  --bg: #eef1ec;
+  --surface: #e2e8e1;
+  --ink: #14302a;
+  --muted: #4d625c;
+  --brass: #946818;
+  --brass-soft: #ead8b0;
+  --line: #c6d0c7;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1d1a; --surface: #172925; --ink: #e5ebe4; --muted: #9db0a9;
+    --brass: #dcab52; --brass-soft: #3a3220; --line: #2a403a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1d1a; --surface: #172925; --ink: #e5ebe4; --muted: #9db0a9;
+  --brass: #dcab52; --brass-soft: #3a3220; --line: #2a403a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.65; }
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
+.eyebrow { font-family: var(--display); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+
+/* Header */
+header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; gap: 16px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.05rem; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.brand svg { width: 26px; height: 26px; color: var(--brass); flex: none; }
+nav { display: flex; gap: 20px; font-family: var(--display); font-size: .95rem; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--ink); }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { font-family: var(--display); font-weight: 700; font-size: 1rem; padding: 14px 24px; border-radius: 999px; text-decoration: none; display: inline-block; border: 2px solid var(--ink); cursor: pointer; text-align: center; }
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-primary:hover { background: var(--brass); border-color: var(--brass); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { border-color: var(--brass); color: var(--brass); }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-block: 32px 72px; }
+.hero-copy { display: grid; gap: 22px; min-width: 0; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 700; letter-spacing: -.02em; }
+.hero h1 em { font-style: normal; color: var(--brass); }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 36ch; }
+.byline { font-family: var(--display); font-size: .95rem; color: var(--muted); }
+.byline strong { color: var(--ink); }
+
+/* Dial */
+.dial-box { display: grid; justify-items: center; gap: 14px; min-width: 0; }
+.dial { position: relative; width: min(100%, 440px); aspect-ratio: 1; max-width: 100%; border-radius: 50%; border: 1px solid var(--line);
+  background: radial-gradient(circle at center, var(--surface) 0 58%, transparent 58.3%); }
+.dial::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed var(--line); }
+.notch {
+  position: absolute; left: 50%; top: 50%; width: 15%; aspect-ratio: 1; padding: 0;
+  transform: translate(-50%, -50%) rotate(var(--a)) translateY(-310%) rotate(calc(-1 * var(--a)));
+  border-radius: 50%; border: 3px solid var(--bg); background: var(--k); color: var(--kt);
+  box-shadow: 0 0 0 1px var(--line);
+  font-family: var(--display); font-weight: 700; font-size: clamp(.8rem, 2.4vw, 1.05rem);
+  cursor: pointer; display: grid; place-items: center; transition: box-shadow .2s, transform .2s;
+}
+.notch:hover { box-shadow: 0 0 0 2px var(--ink); }
+.notch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.dial-center { position: absolute; inset: 23%; display: grid; place-content: center; text-align: center; gap: 6px; }
+.dial-center .num { font-family: var(--display); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); font-weight: 700; }
+.dial-center .name { font-family: var(--display); font-size: clamp(1.3rem, 3.6vw, 1.9rem); font-weight: 700; }
+.dial-center .line { font-size: clamp(.8rem, 2vw, .92rem); color: var(--muted); line-height: 1.4; font-style: italic; }
+.dial-hint { font-size: .88rem; color: var(--muted); }
+
+/* Sections */
+section { padding-block: 72px; }
+.section-head { display: grid; gap: 12px; max-width: 660px; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.section-head p { color: var(--muted); }
+.tint { background: var(--surface); }
+
+/* Journey */
+#llaves { border-top: 1px solid var(--line); }
+.part { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; padding-block: 40px; border-top: 1px solid var(--line); }
+.part:first-of-type { border-top: 0; padding-top: 0; }
+.part-head { display: grid; gap: 8px; align-content: start; }
+.part-head h3 { font-size: 1.5rem; }
+.part-head p { color: var(--muted); font-size: .98rem; font-style: italic; }
+.part-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.key {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+  display: grid; gap: 12px; align-content: start; scroll-margin-top: 24px; transition: border-color .2s;
+}
+.key.is-active { border-color: var(--ink); }
+.key-top { display: flex; align-items: center; gap: 12px; }
+.swatch { width: 40px; height: 40px; border-radius: 50%; background: var(--k); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); flex: none; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: .9rem; color: var(--kt); }
+.key-top div { display: grid; min-width: 0; }
+.key h4 { font-family: var(--display); font-size: 1.3rem; margin: 0; line-height: 1.1; }
+.key .meta { font-size: .8rem; color: var(--muted); font-family: var(--display); }
+.key .q { font-family: var(--display); font-weight: 500; font-size: 1rem; line-height: 1.35; }
+.key .phrase { font-style: italic; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.key dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; font-size: .88rem; border-top: 1px solid var(--line); padding-top: 12px; }
+.key dt { font-family: var(--display); font-weight: 700; color: var(--brass); text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; padding-top: 3px; }
+.key dd { margin: 0; color: var(--ink); }
+
+/* Workshop */
+.inside { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; list-style: none; margin: 0 0 56px; padding: 0; }
+.inside li { display: grid; gap: 8px; align-content: start; }
+.inside h3 { font-size: 1.25rem; }
+.inside p { color: var(--muted); font-size: .98rem; }
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.mode { border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: grid; gap: 14px; align-content: start; background: var(--bg); }
+.mode .tag { justify-self: start; font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--brass-soft); color: var(--ink); }
+.mode h3 { font-size: 1.6rem; }
+.mode ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 6px; }
+.mode .intro { color: var(--muted); }
+.facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+.facts dt { font-family: var(--display); font-weight: 700; color: var(--brass); text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; padding-top: 4px; }
+.facts dd { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.facts dd.price { font-size: 1.5rem; font-weight: 700; }
+.facts dd small { display: block; font-family: var(--body); font-weight: 400; font-size: .85rem; color: var(--muted); }
+.next { display: inline-flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-family: var(--display); font-size: .95rem; padding: 10px 16px; border-radius: 14px; background: var(--brass-soft); color: var(--ink); justify-self: start; }
+.next strong { font-weight: 700; }
+
+/* Guide */
+.guide .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; }
+.monogram { width: 148px; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 2.8rem; }
+.guide-copy { display: grid; gap: 14px; max-width: 62ch; }
+.guide h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+.guide p { color: var(--muted); }
+
+/* Quote */
+.quote blockquote { margin: 0; max-width: 26ch; font-family: var(--display); font-weight: 500; font-size: clamp(1.8rem, 4.4vw, 3rem); line-height: 1.15; text-wrap: balance; }
+.quote blockquote span { color: var(--brass); }
+.quote cite { display: block; margin-top: 16px; font-style: normal; color: var(--muted); font-family: var(--display); }
+
+/* Contact */
+.cta .wrap > div { border: 2px solid var(--ink); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 24px; align-items: center; }
+.cta h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
+.cta p { color: var(--muted); margin-top: 10px; max-width: 46ch; }
+.cta .phone { font-family: var(--display); font-weight: 700; color: var(--ink); font-size: clamp(1.6rem, 4.6vw, 2.4rem); letter-spacing: .01em; user-select: all; font-variant-numeric: tabular-nums; margin-top: 14px; }
+.contact-actions { display: grid; gap: 10px; }
+.copied { font-size: .9rem; color: var(--brass); min-height: 1.4em; text-align: center; }
+
+footer .wrap { padding-block: 32px 48px; color: var(--muted); font-size: .9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line); }
+
+@media (max-width: 980px) {
+  .part { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .inside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 880px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 24px 56px; }
+  .part-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modes { grid-template-columns: minmax(0, 1fr); }
+  .guide .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .monogram { width: 112px; font-size: 2.2rem; }
+  .cta .wrap > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  nav { display: none; }
+  .part-keys, .inside { grid-template-columns: minmax(0, 1fr); }
+  section { padding-block: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h10M18 12v3.5M21 12v2.5"/></svg>
+      Las 12 Llaves
+    </a>
+    <nav aria-label="Principal">
+      <a href="#llaves">Las llaves</a>
+      <a href="#taller">El taller</a>
+      <a href="#eli">Eli Llauger</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" style="padding-block:0">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">El viaje del alma · Taller online y presencial</span>
+        <h1>Las 12 llaves de la <em>transformación</em></h1>
+        <p class="lead">Doce puertas que todos llevamos dentro y que casi nadie abre con conciencia. Un taller para girar cada llave, una a una, y volver a escuchar tu propia voz.</p>
+        <p class="byline">Creado y guiado por <strong>Eli Llauger</strong></p>
+        <p class="next"><span>Próximo inicio</span><strong>30 de enero de 2027 · Santo Domingo</strong></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contacto">Reserva tu lugar</a>
+          <a class="btn btn-ghost" href="#llaves">Descubre las llaves</a>
+        </div>
+      </div>
+      <div class="dial-box">
+        <div class="dial" id="dial" role="group" aria-label="Elige una llave">
+          <div class="dial-center" aria-live="polite">
+            <span class="num" id="dNum">Llave 1 · Blanco Perla</span>
+            <span class="name" id="dName">Despertar</span>
+            <span class="line" id="dLine">La puerta apareció cuando decidí abrir los ojos.</span>
+          </div>
+        </div>
+        <p class="dial-hint">Toca una llave para conocerla</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="llaves">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">El mapa del viaje</span>
+        <h2>Doce llaves en cuatro etapas</h2>
+        <p>Cada llave tiene su color, su símbolo y una pregunta maestra. Juntas forman un mapa en cuatro grupos de tres. No es una escalera: es un mapa, y todos sus caminos llevan al mismo lugar: a ti.</p>
+      </div>
+      <div id="parts"></div>
+    </div>
+  </section>
+
+  <section class="tint" id="taller">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">El taller</span>
+        <h2>Cómo se vive cada llave</h2>
+        <p>Sin fórmulas ni promesas de transformación en treinta días. Preguntas que mueven, verdades que incomodan y ejercicios que abren.</p>
+      </div>
+      <ul class="inside">
+        <li><span class="eyebrow">Pregunta maestra</span><h3>Escuchar</h3><p>Cada llave abre con una pregunta que te invita a mirar hacia adentro con honestidad.</p></li>
+        <li><span class="eyebrow">Sombra y don</span><h3>Reconocer</h3><p>Descubres qué cierra la puerta y qué regalo aparece cuando por fin se abre.</p></li>
+        <li><span class="eyebrow">Ejercicio</span><h3>Practicar</h3><p>Escritura, reflexión y ejercicios guiados para llevar cada llave a tu vida diaria.</p></li>
+        <li><span class="eyebrow">Ritual</span><h3>Celebrar</h3><p>Cada etapa se cierra con un ritual simbólico, de la primera llave a la llave dorada.</p></li>
+      </ul>
+      <div class="modes" id="modalidades">
+        <article class="mode">
+          <span class="tag">Presencial</span>
+          <h3>Santo Domingo, República Dominicana</h3>
+          <p class="intro">24 horas de experiencia vivencial y autoconocimiento para descubrir a esa persona que viniste a ser.</p>
+          <dl class="facts">
+            <dt>Inicio</dt><dd>30 de enero de 2027</dd>
+            <dt>Duración</dt><dd>24 horas de experiencia vivencial</dd>
+            <dt>Lugar</dt><dd>Santo Domingo, RD</dd>
+            <dt>Reciprocidad</dt><dd class="price">RD$12,500</dd>
+          </dl>
+          <a class="btn btn-primary" href="#contacto">Reservar presencial</a>
+        </article>
+        <article class="mode">
+          <span class="tag">Online</span>
+          <h3>En vivo por Zoom, desde donde estés</h3>
+          <p class="intro">El mismo viaje por las doce llaves, en encuentros en vivo que puedes vivir desde cualquier ciudad o país.</p>
+          <dl class="facts">
+            <dt>Inicio</dt><dd>Febrero de 2027</dd>
+            <dt>Formato</dt><dd>8 encuentros de 3 horas<small>24 horas en total, en vivo</small></dd>
+            <dt>Plataforma</dt><dd>Zoom</dd>
+            <dt>Reciprocidad</dt><dd class="price">US$179</dd>
+          </dl>
+          <a class="btn btn-ghost" href="#contacto">Pedir información</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide" id="eli">
+    <div class="wrap">
+      <div class="monogram" aria-hidden="true">EL</div>
+      <div class="guide-copy">
+        <span class="eyebrow">Creadora del taller</span>
+        <h2>Eli Llauger</h2>
+        <p>Eli creó Las 12 Llaves desde su propia experiencia de transformación. Para ella el 12 es un umbral: el instante antes de que todo cambie, el espacio entre lo que fuiste y lo que estás a punto de ser.</p>
+        <p>En el taller no viene a darte respuestas. Viene a ayudarte a escuchar las tuyas.</p>
+        <p><a href="https://www.instagram.com/elillauger/" target="_blank" rel="noopener" style="font-family:var(--display);font-weight:700;color:var(--brass)">Sigue a Eli en Instagram: @elillauger</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" style="padding-top:0">
+    <div class="wrap">
+      <blockquote>Lo que no abres tú, la vida lo abre por ti. <span>Las doce puertas te esperan.</span></blockquote>
+      <cite>Eli Llauger</cite>
+    </div>
+  </section>
+
+  <section class="cta" id="contacto" style="padding-top:0">
+    <div class="wrap">
+      <div>
+        <div>
+          <h2>Reserva tu lugar en el taller</h2>
+          <p>Presencial en Santo Domingo desde el 30 de enero de 2027. Online por Zoom desde febrero. Llama o escribe por WhatsApp para reservar tu lugar. También puedes seguir a Eli en Instagram.</p>
+          <p class="phone" id="phone">+1 (809) 855-9946</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://wa.me/18098559946?text=Hola%20Eli%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20taller%20Las%2012%20Llaves" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/elillauger/" target="_blank" rel="noopener">Instagram @elillauger</a>
+          <button class="btn btn-ghost" id="copyBtn" type="button">Copiar número</button>
+          <span class="copied" id="copied" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Eli Llauger · Las 12 Llaves de la Transformación</span>
+    <span>Taller online y presencial · <a href="https://www.instagram.com/elillauger/" target="_blank" rel="noopener">@elillauger</a></span>
+  </div>
+</footer>
+
+<script>
+// [nombre, color, hex, texto sobre el color, símbolo, frase, pregunta maestra, arquetipo, sombra, don, ritual]
+const KEYS = [
+  ["Despertar", "Blanco Perla", "#efe9de", "#14302a", "Amanecer", "La puerta apareció cuando decidí abrir los ojos.", "¿Quién soy cuando dejo de intentar ser quien otros esperan?", "La Buscadora", "Inconsciencia", "Conciencia", "Recibir la primera llave y cruzar simbólicamente una puerta."],
+  ["Verdad", "Azul Zafiro", "#1f4e9c", "#ffffff", "Espejo", "La verdad no siempre libera de inmediato, pero siempre abre el camino.", "¿Qué verdad necesita ser reconocida?", "La Testigo", "Negación", "Autenticidad", "Escribir una verdad que nunca se había expresado."],
+  ["Linaje", "Cobre", "#b5652b", "#ffffff", "Árbol", "Honro mis raíces sin quedar atrapada en ellas.", "¿Qué historia heredé?", "La Descendiente", "Lealtades invisibles", "Pertenencia", "Crear un mapa simbólico familiar."],
+  ["Sombra", "Violeta Profundo", "#5b2a86", "#ffffff", "Luna parcialmente iluminada", "Lo que rechazo de mí guarda una parte de mi poder.", "¿Qué parte de mí estoy evitando mirar?", "La Alquimista", "Vergüenza y rechazo", "Autenticidad y poder", "Encender una vela violeta y nombrar aquello que dejo de rechazar."],
+  ["Dones", "Turquesa", "#1fa3a0", "#ffffff", "Diamante", "Mis dones son semillas esperando expresión.", "¿Qué tesoro vive dentro de mí?", "La Creadora", "Minimizarse", "Talento", "Nombrar públicamente tres dones propios."],
+  ["Merecimiento", "Rosa Cuarzo", "#e8a9b8", "#3a1520", "Copa", "Estoy dispuesta a recibir todo aquello para lo que ya estoy preparada.", "¿Qué estoy lista para recibir?", "La Receptora", "Carencia", "Abundancia", "Recibir algo sin justificarlo ni devolverlo."],
+  ["Corazón", "Verde Esmeralda", "#13865a", "#ffffff", "Rosa", "El amor florece donde termina la resistencia.", "¿Qué necesita sanar en mí?", "La Amante", "Resentimiento", "Compasión", "Carta de perdón o gratitud."],
+  ["Poder", "Rojo Rubí", "#a8173a", "#ffffff", "Antorcha", "Recupero el poder que entregué al miedo.", "¿Qué estoy lista para elegir?", "La Guerrera", "Victimismo", "Determinación", "Tomar una decisión concreta frente al grupo."],
+  ["Propósito", "Naranja Solar", "#e5781f", "#ffffff", "Brújula", "Mi propósito deja huellas incluso antes de manifestarse.", "¿Para qué estoy aquí?", "La Visionaria", "Desorientación", "Dirección", "Escribir una declaración de propósito."],
+  ["Visión", "Índigo", "#2e2a7a", "#ffffff", "Estrella", "La vida que imagino comienza con las decisiones que tomo hoy.", "¿Qué vida quiero construir?", "La Arquitecta", "Limitación", "Claridad", "Crear un mapa visual del futuro."],
+  ["Servicio", "Oro Solar", "#e8b02a", "#2a1d00", "Manos abiertas", "Mis dones encuentran sentido cuando contribuyen a otros.", "¿Cómo puedo contribuir?", "La Guardiana", "Indiferencia", "Generosidad", "Compromiso concreto de servicio."],
+  ["Legado", "Dorado", "#b8902f", "#ffffff", "Árbol de la Vida", "La huella más profunda no es lo que construí, sino lo que desperté en otros.", "¿Qué permanecerá de mí cuando ya no esté?", "La Anciana Sabia", "Olvido de trascendencia", "Inspiración", "Escribir el Manifiesto de Legado y recibir la llave dorada."]
+];
+const PARTS = [
+  ["Parte I", "Las Llaves del Origen", "Quién eres y de dónde vienes."],
+  ["Parte II", "Las Llaves de la Profundidad", "Lo que niegas te controla. Lo que integras te libera."],
+  ["Parte III", "Las Llaves del Fuego", "El amor, el poder y el propósito."],
+  ["Parte IV", "Las Llaves del Horizonte", "La visión, el servicio y el legado."]
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const dial = document.getElementById("dial");
+const partsEl = document.getElementById("parts");
+const dNum = document.getElementById("dNum"), dName = document.getElementById("dName"), dLine = document.getElementById("dLine");
+const notches = [], cards = [];
+
+PARTS.forEach(([label, title, sub], p) => {
+  const part = document.createElement("div");
+  part.className = "part";
+  part.innerHTML = `<div class="part-head"><span class="eyebrow">${label} · Llaves ${p * 3 + 1} a ${p * 3 + 3}</span><h3>${title}</h3><p>${sub}</p></div><div class="part-keys"></div>`;
+  const grid = part.querySelector(".part-keys");
+  for (let i = p * 3; i < p * 3 + 3; i++) {
+    const [name, color, hex, txt, symbol, phrase, q, arch, shadow, gift, ritual] = KEYS[i];
+    const card = document.createElement("article");
+    card.className = "key";
+    card.id = "llave-" + (i + 1);
+    card.style.setProperty("--k", hex);
+    card.style.setProperty("--kt", txt);
+    card.innerHTML = `
+      <div class="key-top"><span class="swatch">${i + 1}</span><div><h4>${esc(name)}</h4><span class="meta">${esc(color)} · ${esc(symbol)}</span></div></div>
+      <p class="q">${esc(q)}</p>
+      <p class="phrase">“${esc(phrase)}”</p>
+      <dl>
+        <dt>Arquetipo</dt><dd>${esc(arch)}</dd>
+        <dt>Sombra</dt><dd>${esc(shadow)}</dd>
+        <dt>Don</dt><dd>${esc(gift)}</dd>
+        <dt>Ritual</dt><dd>${esc(ritual)}</dd>
+      </dl>`;
+    grid.appendChild(card);
+    cards.push(card);
+  }
+  partsEl.appendChild(part);
+});
+
+KEYS.forEach(([name, color, hex, txt], i) => {
+  const b = document.createElement("button");
+  b.className = "notch";
+  b.type = "button";
+  b.id = "notch-" + (i + 1);
+  b.style.setProperty("--a", (i * 30) + "deg");
+  b.style.setProperty("--k", hex);
+  b.style.setProperty("--kt", txt);
+  b.textContent = i + 1;
+  b.setAttribute("aria-label", "Llave " + (i + 1) + ": " + name);
+  b.addEventListener("click", () => select(i));
+  dial.appendChild(b);
+  notches.push(b);
+});
+
+function select(i) {
+  notches.forEach((n, j) => n.setAttribute("aria-pressed", j === i ? "true" : "false"));
+  cards.forEach((c, j) => c.classList.toggle("is-active", j === i));
+  dNum.textContent = "Llave " + (i + 1) + " · " + KEYS[i][1];
+  dName.textContent = KEYS[i][0];
+  dLine.textContent = "“" + KEYS[i][5] + "”";
+}
+select(0);
+
+document.getElementById("copyBtn").addEventListener("click", () => {
+  const phone = document.getElementById("phone");
+  const msg = document.getElementById("copied");
+  const fallback = () => {
+    const r = document.createRange();
+    r.selectNodeContents(phone);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    msg.textContent = "Número seleccionado. Cópialo con tu teclado.";
+  };
+  try {
+    navigator.clipboard.writeText("+18098559946").then(() => { msg.textContent = "Número copiado"; }, fallback);
+  } catch (e) { fallback(); }
+});
+</script>
+</body>
+</html>
