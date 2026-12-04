@@ -144,6 +144,10 @@ section { padding-block: 72px; }
 .facts dd small { display: block; font-family: var(--body); font-weight: 400; font-size: .85rem; color: var(--muted); }
 .next { display: inline-flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-family: var(--display); font-size: .95rem; padding: 10px 16px; border-radius: 14px; background: var(--brass-soft); color: var(--ink); justify-self: start; }
 .next strong { font-weight: 700; }
+.facts dd ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.bonus { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--brass-soft); color: var(--ink); font-size: .95rem; line-height: 1.45; }
+.bonus strong { font-family: var(--display); }
+.bonus svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--brass); }
 
 /* Guide */
 .guide .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; }
@@ -261,11 +265,12 @@ footer .wrap { padding-block: 32px 48px; color: var(--muted); font-size: .9rem; 
           <h3>Santo Domingo, República Dominicana</h3>
           <p class="intro">24 horas de experiencia vivencial y autoconocimiento para descubrir a esa persona que viniste a ser.</p>
           <dl class="facts">
-            <dt>Inicio</dt><dd>30 de enero de 2027</dd>
+            <dt>Fechas</dt><dd><ul><li>Sábado 30 y domingo 31 de enero</li><li>Sábado 6 y domingo 7 de febrero</li><li>Cierre: sábado 13 de febrero</li></ul><small>Año 2027</small></dd>
             <dt>Duración</dt><dd>24 horas de experiencia vivencial</dd>
             <dt>Lugar</dt><dd>Santo Domingo, RD</dd>
             <dt>Reciprocidad</dt><dd class="price">RD$12,500</dd>
           </dl>
+          <p class="bonus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Incluye acceso al taller online.</strong> Si vienes al presencial, también puedes participar en los encuentros por Zoom.</span></p>
           <a class="btn btn-primary" href="#contacto">Reservar presencial</a>
         </article>
         <article class="mode">
@@ -273,7 +278,7 @@ footer .wrap { padding-block: 32px 48px; color: var(--muted); font-size: .9rem; 
           <h3>En vivo por Zoom, desde donde estés</h3>
           <p class="intro">El mismo viaje por las doce llaves, en encuentros en vivo que puedes vivir desde cualquier ciudad o país.</p>
           <dl class="facts">
-            <dt>Inicio</dt><dd>Febrero de 2027</dd>
+            <dt>Fechas</dt><dd>8 jueves, del 4 de febrero al 25 de marzo<small>Año 2027</small></dd>
             <dt>Formato</dt><dd>8 encuentros de 3 horas<small>24 horas en total, en vivo</small></dd>
             <dt>Plataforma</dt><dd>Zoom</dd>
             <dt>Reciprocidad</dt><dd class="price">US$179</dd>
@@ -309,7 +314,7 @@ footer .wrap { padding-block: 32px 48px; color: var(--muted); font-size: .9rem; 
       <div>
         <div>
           <h2>Reserva tu lugar en el taller</h2>
-          <p>Presencial en Santo Domingo desde el 30 de enero de 2027. Online por Zoom desde febrero. Llama o escribe por WhatsApp para reservar tu lugar. También puedes seguir a Eli en Instagram.</p>
+          <p>Presencial en Santo Domingo desde el sábado 30 de enero de 2027. Online por Zoom desde el jueves 4 de febrero. Llama o escribe por WhatsApp para reservar tu lugar. También puedes seguir a Eli en Instagram.</p>
           <p class="phone" id="phone">+1 (809) 855-9946</p>
         </div>
         <div class="contact-actions">
